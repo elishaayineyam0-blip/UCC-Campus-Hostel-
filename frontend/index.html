@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCC Campus Hostel Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>UCC Campus Hostel Finder</h1>
+    <nav>
+      <a href="add_hostel.html">Add Hostel</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <section class="search-section">
+    <button onclick="loadHostels()">Show All Hostels</button>
+  </section>
+
+  <section id="hostel-list" class="hostel-list"></section>
+
+  <script>
+    async function loadHostels() {
+      const res = await fetch("https://ucc-campus-hostel.onrender.com/api/hostels");
+      const hostels = await res.json();
+
+      const list = document.getElementById("hostel-list");
+      list.innerHTML = "";
+
+      if (hostels.length === 0) {
+        list.innerHTML = "<p>No hostels found yet.</p>";
+        return;
+      }
+
+      hostels.forEach((h) => {
+        const div = document.createElement("div");
+        div.className = "hostel-item";
+        div.innerHTML = `
+          <h3>${h.name}</h3>
+          <p><strong>Location:</strong> ${h.location || "N/A"}</p>
+          <div class="images">
+            <img src="https://ucc-campus-hostel.onrender.com/${h.image1}" alt="Hostel Image 1">
+            <img src="https://ucc-campus-hostel.onrender.com/${h.image2}" alt="Hostel Image 2">
+          </div>
+          <p><strong>Contact:</strong> ${h.contact}</p>
+        `;
+        list.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
